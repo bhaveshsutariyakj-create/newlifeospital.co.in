@@ -2602,10 +2602,14 @@ const OnlineConsultationForm = ({ onlineConfig }: OnlineConsultationFormProps) =
             By proceeding, you agree to our{" "}
             <Link to="/terms" className="underline hover:text-gray-900">
               Terms of Service
-            </Link>{" "}
-            and{" "}
+            </Link>
+            ,{" "}
             <Link to="/refund-policy" className="underline hover:text-gray-900">
               Refund Policy
+            </Link>
+            , and{" "}
+            <Link to="/privacy" className="underline hover:text-gray-900">
+              Privacy Policy
             </Link>
             .
           </div>
@@ -2922,6 +2926,105 @@ const TermsPage = () => {
           <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">5. Governing Law</h2>
           <p>
             These terms shall be governed by and construed in accordance with the laws of India and the jurisdiction of courts in Surat, Gujarat.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const PrivacyPolicyPage = () => {
+  useEffect(() => {
+    document.title = "Privacy Policy | New Life Hospital";
+  }, []);
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
+      <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-gray-100 space-y-6">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Privacy Policy</h1>
+          <p className="text-gray-500 text-xs sm:text-sm mt-1">Last updated: 4 December 2026</p>
+        </div>
+
+        <div className="space-y-4 text-gray-700 leading-relaxed text-sm sm:text-base">
+          <p>
+            Your privacy and the confidentiality of your health information matter to us. This Privacy Policy explains in simple terms how we collect, use, and protect your personal information when you visit our website or book an appointment with us.
+          </p>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">1. Who We Are</h2>
+          <p>
+            <strong>New Life Hospital (Diabetes &amp; Metabolic Health Centre)</strong>
+            <br />
+            Dr. Shilpa B. Sutariya, M.D. (Medicine)
+            <br />
+            428–431, 4th Floor, Royal Arcade, Opp. Sarthana Nature Park, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006
+            <br />
+            Phone:{" "}
+            <a href="tel:+918140038191" className="text-primary hover:underline font-medium">
+              +91 81400 38191
+            </a>
+          </p>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">2. Information We Collect</h2>
+          <p>When you book an appointment or consult with us, we may collect:</p>
+          <ul className="list-disc pl-5 space-y-1.5">
+            <li>Your name, mobile number, age, and gender</li>
+            <li>Appointment details (such as preferred date, session, or time slot)</li>
+            <li>Health information you share during your consultation</li>
+            <li>Medical reports or prescriptions you choose to upload or share</li>
+            <li>Payment reference IDs for online consultations (never your card or UPI details)</li>
+          </ul>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">3. Why We Use Your Information</h2>
+          <p>We use your information only to provide healthcare services, including:</p>
+          <ul className="list-disc pl-5 space-y-1.5">
+            <li>Scheduling and managing in-clinic and online video appointments</li>
+            <li>Providing medical consultations and preparing prescriptions</li>
+            <li>Sending appointment confirmations, video links, and reminders on WhatsApp</li>
+            <li>Maintaining accurate hospital medical records for your ongoing care</li>
+          </ul>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">4. Payments</h2>
+          <p>
+            All online consultation payments are processed securely by Razorpay. We only receive a payment confirmation and reference ID — we never see or store your credit/debit card numbers, UPI PINs, or bank account details.
+          </p>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">5. Online Video Consultations</h2>
+          <p>
+            Each online video consultation uses a private meeting link generated specifically for your appointment. We do not record video consultation calls.
+          </p>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">6. Website Analytics</h2>
+          <p>
+            We use Google Analytics to understand general, anonymous website usage (such as which pages are visited and which buttons are clicked) so we can improve the website. We never send your name, mobile number, age, or any health details to Google Analytics.
+          </p>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">7. Sharing Your Information</h2>
+          <p>
+            Your medical and personal information is shared only with your treating doctors and authorized hospital staff involved in your care, or when required by law. We never sell, rent, or trade your personal data to anyone.
+          </p>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">8. Your Rights</h2>
+          <p>
+            You have the right to request a copy of your personal information, ask us to correct inaccurate details, or request deletion of your personal data (subject to legal requirements for maintaining medical records). To make a request, please call the hospital at{" "}
+            <a href="tel:+918140038191" className="text-primary hover:underline font-medium">
+              +91 81400 38191
+            </a>
+            .
+          </p>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">9. Data Security</h2>
+          <p>
+            We use secure HTTPS connections and reasonable administrative and technical safeguards to protect your personal and medical records from unauthorized access, loss, or misuse.
+          </p>
+
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">10. Contact Us for Privacy Questions</h2>
+          <p>
+            If you have any questions about this Privacy Policy or how your information is handled, please call us at{" "}
+            <a href="tel:+918140038191" className="text-primary hover:underline font-medium">
+              +91 81400 38191
+            </a>{" "}
+            or visit New Life Hospital, 428–431, 4th Floor, Royal Arcade, Opp. Sarthana Nature Park, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006.
           </p>
         </div>
       </div>
@@ -3566,11 +3669,22 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        <div className="text-center text-gray-500 text-sm">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-gray-500 text-sm">
           <p>
             &copy; {new Date().getFullYear()} {DOCTOR_NAME} Clinic. All rights
             reserved.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link to="/terms" className="text-gray-400 hover:text-white transition-colors">
+              Terms of Service
+            </Link>
+            <Link to="/refund-policy" className="text-gray-400 hover:text-white transition-colors">
+              Refund Policy
+            </Link>
+            <Link to="/privacy" className="text-gray-400 hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -4135,6 +4249,14 @@ function AppContent() {
             element={
               <div className="pt-16 md:pt-20">
                 <TermsPage />
+              </div>
+            }
+          />
+          <Route
+            path="/privacy"
+            element={
+              <div className="pt-16 md:pt-20">
+                <PrivacyPolicyPage />
               </div>
             }
           />
