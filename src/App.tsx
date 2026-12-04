@@ -1031,12 +1031,12 @@ const LocationSection = () => {
                 <br />
                 Sarthana Jakat Naka, Mani Nagar Society, Varachha,
                 <br />
-                Surat, Gujarat 395013
+                Surat, Gujarat 395006
               </p>
             </div>
 
             <a
-              href="https://maps.google.com/?q=New+Life+Hospital,4th+floor,Royal+Arcade,428-431,Opp.+Sarthana+Nature+Park,Sarthana+Jakat+Naka,Varachha,Surat,Gujarat+395013"
+              href="https://maps.google.com/?q=New+Life+Hospital,4th+floor,Royal+Arcade,428-431,Opp.+Sarthana+Nature+Park,Sarthana+Jakat+Naka,Varachha,Surat,Gujarat+395006"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 rounded-2xl font-bold transition-all duration-300 shadow-md shadow-green-500/20 hover:shadow-lg hover:shadow-green-500/30 hover:-translate-y-1 w-full sm:w-fit text-lg"
@@ -2603,7 +2603,7 @@ const BookPage = () => {
           </p>
           <p className="text-xs text-gray-500 mt-1.5 flex items-center justify-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-            <span>Royal Arcade, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395013</span>
+            <span>Royal Arcade, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006</span>
           </p>
 
           <div className="mt-3.5 bg-blue-50/80 border border-blue-100 rounded-xl p-3 text-xs sm:text-sm text-gray-700">
@@ -2706,7 +2706,7 @@ const RefundPolicyPage = () => {
           </p>
           <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">4. Support & Contact</h2>
           <p>
-            For any queries, payment verification issues, or refund requests, please contact us at +91 8140038191 or visit New Life Hospital, 4th floor, Royal Arcade, 428–431, Opp. Sarthana Nature Park, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395013.
+            For any queries, payment verification issues, or refund requests, please contact us at +91 8140038191 or visit New Life Hospital, 4th floor, Royal Arcade, 428–431, Opp. Sarthana Nature Park, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006.
           </p>
         </div>
       </div>
@@ -3362,7 +3362,7 @@ const Footer = () => {
                 <span className="leading-tight">
                   4th floor, Royal Arcade, 428–431, Opp. Sarthana Nature Park,
                   Marutidham Society, Sarthana Jakat Naka, Mani Nagar Society,
-                  Varachha, Surat, Gujarat 395013
+                  Varachha, Surat, Gujarat 395006
                 </span>
               </li>
               <li className="flex items-center gap-3">
