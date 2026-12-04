@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
+import { track, trackPageView, initDebugMode } from "./lib/analytics";
 import {
   BrowserRouter as Router,
   Routes,
@@ -380,6 +381,12 @@ const Navbar = () => {
             >
               <Link
                 to="/book"
+                onClick={() =>
+                  track("book_appointment_click", {
+                    button_location: "navbar",
+                    booking_type: "in_clinic",
+                  })
+                }
                 className="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all shadow-lg shadow-primary/30 hover:shadow-primary/50"
               >
                 Book Appointment
@@ -441,7 +448,13 @@ const Navbar = () => {
               ))}
               <Link
                 to="/book"
-                onClick={handleNavClick}
+                onClick={() => {
+                  handleNavClick();
+                  track("book_appointment_click", {
+                    button_location: "navbar",
+                    booking_type: "in_clinic",
+                  });
+                }}
                 className="block px-3 py-3 rounded-md text-base font-bold text-primary hover:bg-primary/5 mt-4 text-center border border-primary/20"
               >
                 Book Appointment
@@ -627,6 +640,12 @@ const Hero = () => {
         >
           <Link
             to="/book"
+            onClick={() =>
+              track("book_appointment_click", {
+                button_location: "hero",
+                booking_type: "in_clinic",
+              })
+            }
             className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 md:px-10 py-3.5 md:py-4 rounded-2xl md:rounded-full font-bold transition-all duration-300 shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5"
           >
             <CalendarClock className="w-5 h-5 flex-shrink-0" />
@@ -634,6 +653,12 @@ const Hero = () => {
           </Link>
           <Link
             to="/book?mode=online"
+            onClick={() =>
+              track("online_consultation_click", {
+                button_location: "hero",
+                booking_type: "online",
+              })
+            }
             className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-white text-gray-900 border border-gray-200 hover:border-primary/30 hover:bg-gray-50 px-8 md:px-10 py-3.5 md:py-4 rounded-2xl md:rounded-full font-bold transition-all duration-300 shadow-sm hover:shadow hover:-translate-y-0.5"
           >
             <Video className="w-5 h-5 text-primary flex-shrink-0" />
@@ -957,7 +982,13 @@ const Services = () => {
               
               <Link 
                 to="/book" 
-                onClick={() => setSelectedService(null)}
+                onClick={() => {
+                  setSelectedService(null);
+                  track("book_appointment_click", {
+                    button_location: "section",
+                    booking_type: "in_clinic",
+                  });
+                }}
                 className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 md:py-4 px-6 rounded-lg md:rounded-xl transition-all duration-200 hover:scale-[1.02] shadow-lg shadow-primary/30 flex items-center justify-center gap-2 text-base md:text-lg"
               >
                 <CalendarClock size={18} className="md:w-5 md:h-5" />
@@ -1105,6 +1136,7 @@ const AppointmentForm = () => {
 
   const [config, setConfig] = useState<AppointmentConfig | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const completedInClinicRef = useRef<Set<string>>(new Set());
   const [statusMessage, setStatusMessage] = useState<{
     type: "success" | "error";
     text: string;
@@ -1255,6 +1287,7 @@ const AppointmentForm = () => {
     setStatusMessage(null);
 
     const source = getSourceParam();
+    const submissionKey = `${Date.now()}-${Math.random()}`;
 
     try {
       const res = await fetchAryaCare("/api/public/appointments", {
@@ -1275,6 +1308,13 @@ const AppointmentForm = () => {
       const data = await res.json().catch(() => null);
 
       if (res.ok && data?.success) {
+        const bookingKey = String(data?.id || data?.bookingId || submissionKey);
+        if (!completedInClinicRef.current.has(bookingKey)) {
+          completedInClinicRef.current.add(bookingKey);
+          track("booking_completed", {
+            booking_type: "in_clinic",
+          });
+        }
         setStatusMessage({
           type: "success",
           text: "Request received ✓ Reception will confirm on WhatsApp shortly.",
@@ -1533,6 +1573,12 @@ const BookingSection = () => {
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                   <Link
                     to="/book?mode=clinic"
+                    onClick={() =>
+                      track("book_appointment_click", {
+                        button_location: "section",
+                        booking_type: "in_clinic",
+                      })
+                    }
                     className="flex-1 inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-dark text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-primary/25 transition-all hover:scale-[1.02] text-sm sm:text-base"
                   >
                     <Building2 className="w-5 h-5 flex-shrink-0" />
@@ -1540,6 +1586,12 @@ const BookingSection = () => {
                   </Link>
                   <Link
                     to="/book?mode=online"
+                    onClick={() =>
+                      track("online_consultation_click", {
+                        button_location: "section",
+                        booking_type: "online",
+                      })
+                    }
                     className="flex-1 inline-flex items-center justify-center gap-2.5 bg-blue-50 hover:bg-blue-100 text-primary border-2 border-primary/20 hover:border-primary/40 font-bold py-4 px-6 rounded-xl transition-all hover:scale-[1.02] text-sm sm:text-base"
                   >
                     <Video className="w-5 h-5 flex-shrink-0" />
@@ -1800,6 +1852,7 @@ const OnlineConsultationForm = ({ onlineConfig }: OnlineConsultationFormProps) =
   const [isLoadingFee, setIsLoadingFee] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const completedOnlineRef = useRef<Set<string>>(new Set());
   const [statusMessage, setStatusMessage] = useState<{
     type: "success" | "error";
     text: string;
@@ -2143,6 +2196,8 @@ const OnlineConsultationForm = ({ onlineConfig }: OnlineConsultationFormProps) =
       const keyId = bookData.key_id || bookData.keyId || bookData.key;
       const orderId = bookData.order_id || bookData.orderId || bookData.order;
       const amount = bookData.amount || feeData.fee * 100;
+      const bookedFeeValue = Number(feeData.fee);
+      let trackedThisAttempt = false;
 
       const rzp = new (window as any).Razorpay({
         key: keyId,
@@ -2176,6 +2231,22 @@ const OnlineConsultationForm = ({ onlineConfig }: OnlineConsultationFormProps) =
             const verifyData = await verifyRes.json().catch(() => null);
 
             if (verifyRes.ok && (verifyData?.success ?? true)) {
+              const bookingKey = String(
+                orderId ||
+                  response?.razorpay_payment_id ||
+                  bookData.bookingId ||
+                  bookData.id ||
+                  Date.now()
+              );
+              if (!trackedThisAttempt && !completedOnlineRef.current.has(bookingKey)) {
+                trackedThisAttempt = true;
+                completedOnlineRef.current.add(bookingKey);
+                track("booking_completed", {
+                  booking_type: "online",
+                  value: bookedFeeValue,
+                  currency: "INR",
+                });
+              }
               setStatusMessage({
                 type: "success",
                 text: formatConfirmationMessage(date, selectedSlot12 || selectedSlot),
@@ -2665,7 +2736,13 @@ const BookPage = () => {
                 <button
                   type="button"
                   aria-pressed={consultationMode === "clinic"}
-                  onClick={() => setConsultationMode("clinic")}
+                  onClick={() => {
+                    setConsultationMode("clinic");
+                    track("book_appointment_click", {
+                      button_location: "book_page",
+                      booking_type: "in_clinic",
+                    });
+                  }}
                   className={`flex flex-col items-center justify-center gap-3 p-5 sm:p-6 rounded-2xl border-2 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                     consultationMode === "clinic"
                       ? "bg-blue-50/90 border-primary shadow-sm"
@@ -2693,7 +2770,13 @@ const BookPage = () => {
                 <button
                   type="button"
                   aria-pressed={consultationMode === "online"}
-                  onClick={() => setConsultationMode("online")}
+                  onClick={() => {
+                    setConsultationMode("online");
+                    track("online_consultation_click", {
+                      button_location: "book_page",
+                      booking_type: "online",
+                    });
+                  }}
                   className={`flex flex-col items-center justify-center gap-3 p-5 sm:p-6 rounded-2xl border-2 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                     consultationMode === "online"
                       ? "bg-blue-50/90 border-primary shadow-sm"
@@ -3185,6 +3268,12 @@ const AboutPage = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/book"
+                onClick={() =>
+                  track("book_appointment_click", {
+                    button_location: "section",
+                    booking_type: "in_clinic",
+                  })
+                }
                 className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 text-lg"
               >
                 <CalendarClock size={20} />
@@ -3438,6 +3527,15 @@ const Footer = () => {
                 <li key={link.name}>
                   <Link
                     to={link.href}
+                    onClick={
+                      link.href === "/book"
+                        ? () =>
+                            track("book_appointment_click", {
+                              button_location: "footer",
+                              booking_type: "in_clinic",
+                            })
+                        : undefined
+                    }
                     className="text-gray-400 hover:text-white transition-colors text-sm block"
                   >
                     {link.name}
@@ -3629,6 +3727,12 @@ const HealthCheck = () => {
 
               <Link
                 to="/book"
+                onClick={() =>
+                  track("book_appointment_click", {
+                    button_location: "section",
+                    booking_type: "in_clinic",
+                  })
+                }
                 className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold py-4 px-10 rounded-full transition-transform duration-200 hover:scale-105 shadow-lg shadow-primary/30"
               >
                 <CalendarClock size={20} />
@@ -3870,6 +3974,12 @@ const TreatmentPhilosophy = () => {
             </h2>
             <Link
               to="/book"
+              onClick={() =>
+                track("book_appointment_click", {
+                  button_location: "section",
+                  booking_type: "in_clinic",
+                })
+              }
               className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold py-4 px-10 rounded-full transition-all duration-300 hover:scale-105 shadow-[0_8px_25px_-5px_rgba(79,140,255,0.4)] text-lg"
             >
               <CalendarClock size={20} />
@@ -3883,11 +3993,16 @@ const TreatmentPhilosophy = () => {
 };
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const isFirstRouteRef = useRef(true);
+
+  useEffect(() => {
+    initDebugMode();
+  }, [search]);
 
   useEffect(() => {
     const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-    const canonicalUrl = `https://newlifehospital.co.in${cleanPath}`;
+    const canonicalUrl = `https://www.newlifehospital.co.in${cleanPath}`;
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement("link");
@@ -3896,6 +4011,17 @@ const ScrollToTop = () => {
     }
     canonicalLink.href = canonicalUrl;
   }, [pathname]);
+
+  useEffect(() => {
+    if (isFirstRouteRef.current) {
+      isFirstRouteRef.current = false;
+      return;
+    }
+    const timer = setTimeout(() => {
+      trackPageView(`${pathname}${search}`);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [pathname, search]);
 
   useEffect(() => {
     if (hash) {

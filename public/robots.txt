@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://newlifehospital.co.in/sitemap.xml
+Sitemap: https://www.newlifehospital.co.in/sitemap.xml
