@@ -481,15 +481,15 @@ const Hero = () => {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="text-center w-full max-w-4xl mb-10 md:mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-gray-100 text-primary font-medium text-sm mb-6 sm:mb-8 mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-gray-100 text-primary font-medium text-sm mb-5 sm:mb-6 mx-auto">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            Accepting New Patients
+            New Life Hospital, Surat
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-[1.25] sm:leading-[1.1] mb-6 tracking-tight px-4 sm:px-0">
-            New Life Hospital – <br className="hidden md:block" />
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-[1.2] sm:leading-[1.1] mb-4 sm:mb-5 tracking-tight px-4 sm:px-0">
+            Diabetes &amp; Obesity{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600 relative inline-block mt-1 sm:mt-0">
-              Trusted Healthcare You Deserve
+              Specialist in Surat
               <svg
                 className="absolute w-full h-[6px] sm:h-3 -bottom-1 sm:-bottom-2 left-0 text-primary/20"
                 viewBox="0 0 100 10"
@@ -505,10 +505,14 @@ const Hero = () => {
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto px-6 sm:px-0">
+          <p className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-800 leading-snug max-w-3xl mx-auto mb-3 sm:mb-4 px-4 sm:px-0">
+            Expert Diabetes, Obesity &amp; General Healthcare in Sarthana Jakat Naka, Varachha, Surat
+          </p>
+
+          <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto px-6 sm:px-0">
             Consult{" "}
             <strong className="font-bold text-gray-900">{DOCTOR_NAME}</strong>{" "}
-            for expert diabetes and general care.
+            for comprehensive diabetes care, metabolic health, obesity management and general medicine.
           </p>
         </motion.div>
 
@@ -622,18 +626,18 @@ const Hero = () => {
         >
           <Link
             to="/book"
-            className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-gradient-to-r from-green-500 to-green-600 text-white px-8 md:px-10 py-3.5 md:py-4 rounded-2xl md:rounded-full font-bold transition-all duration-300 shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:-translate-y-0.5"
+            className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 md:px-10 py-3.5 md:py-4 rounded-2xl md:rounded-full font-bold transition-all duration-300 shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5"
           >
-            <MessageCircle className="w-5 h-5 flex-shrink-0" />
-            <span>Book via WhatsApp</span>
+            <CalendarClock className="w-5 h-5 flex-shrink-0" />
+            <span>Book Appointment</span>
           </Link>
-          <a
-            href={`tel:${PHONE_NUMBER}`}
+          <Link
+            to="/book?mode=online"
             className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-white text-gray-900 border border-gray-200 hover:border-primary/30 hover:bg-gray-50 px-8 md:px-10 py-3.5 md:py-4 rounded-2xl md:rounded-full font-bold transition-all duration-300 shadow-sm hover:shadow hover:-translate-y-0.5"
           >
-            <PhoneCall className="w-5 h-5 text-primary flex-shrink-0" />
-            <span>Call Now</span>
-          </a>
+            <Video className="w-5 h-5 text-primary flex-shrink-0" />
+            <span>Online Consultation</span>
+          </Link>
         </motion.div>
       </div>
     </section>
@@ -1021,18 +1025,18 @@ const LocationSection = () => {
             <div className="flex items-start gap-4 mb-8 sm:mb-10 p-4 sm:p-6 bg-gray-50 rounded-2xl">
               <MapPin className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
               <p className="text-gray-700 leading-relaxed text-base sm:text-lg">
-                4th floor, Royal Arcade, 428-431,
+                4th floor, Royal Arcade, 428–431,
                 <br />
                 Opp. Sarthana Nature Park, Marutidham Society,
                 <br />
-                Sarthana Jakat Naka, Varachha,
+                Sarthana Jakat Naka, Mani Nagar Society, Varachha,
                 <br />
                 Surat, Gujarat 395013
               </p>
             </div>
 
             <a
-              href="https://maps.google.com/?q=New+Life+Hospital,4th+floor,Royal+Arcade,428-431,Opp.+Sarthana+Nature+Park,Varachha,Surat,Gujarat+395013"
+              href="https://maps.google.com/?q=New+Life+Hospital,4th+floor,Royal+Arcade,428-431,Opp.+Sarthana+Nature+Park,Sarthana+Jakat+Naka,Varachha,Surat,Gujarat+395013"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 rounded-2xl font-bold transition-all duration-300 shadow-md shadow-green-500/20 hover:shadow-lg hover:shadow-green-500/30 hover:-translate-y-1 w-full sm:w-fit text-lg"
@@ -1479,9 +1483,9 @@ const BookingSection = () => {
 
           <div className="grid lg:grid-cols-2 relative z-10">
             <div className="p-8 md:p-10 lg:p-16 text-white flex flex-col justify-center">
-              <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 md:mb-4">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 md:mb-4">
                 Book Your Visit Today
-              </h3>
+              </h2>
               <p className="text-primary-100 text-base md:text-lg mb-8 text-white/80">
                 Reception will confirm your appointment on WhatsApp.
               </p>
@@ -1518,9 +1522,9 @@ const BookingSection = () => {
 
             <div className="p-6 md:p-8 lg:p-12 flex items-center">
               <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl w-full text-center">
-                <h4 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
                   Choose Consultation Mode
-                </h4>
+                </h3>
                 <p className="text-gray-600 text-sm sm:text-base mb-6">
                   Select your preferred consultation method to book in seconds.
                 </p>
@@ -2597,6 +2601,10 @@ const BookPage = () => {
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
             Reception will confirm your appointment on WhatsApp.
           </p>
+          <p className="text-xs text-gray-500 mt-1.5 flex items-center justify-center gap-1">
+            <MapPin className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+            <span>Royal Arcade, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395013</span>
+          </p>
 
           <div className="mt-3.5 bg-blue-50/80 border border-blue-100 rounded-xl p-3 text-xs sm:text-sm text-gray-700">
             <div className="flex items-center justify-center gap-1.5 font-semibold text-gray-900 mb-0.5">
@@ -2698,7 +2706,7 @@ const RefundPolicyPage = () => {
           </p>
           <h2 className="text-base sm:text-lg font-bold text-gray-900 pt-2">4. Support & Contact</h2>
           <p>
-            For any queries, payment verification issues, or refund requests, please contact us at +91 8140038191 or visit New Life Hospital, 4th floor, Royal Arcade, Opp. Sarthana Nature Park, Varachha, Surat.
+            For any queries, payment verification issues, or refund requests, please contact us at +91 8140038191 or visit New Life Hospital, 4th floor, Royal Arcade, 428–431, Opp. Sarthana Nature Park, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395013.
           </p>
         </div>
       </div>
@@ -3352,9 +3360,9 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="w-6 h-6 text-primary shrink-0 mt-0.5" />
                 <span className="leading-tight">
-                  4th floor, Royal Arcade, 428-431, opp. Sarthana Nature Park,
+                  4th floor, Royal Arcade, 428–431, Opp. Sarthana Nature Park,
                   Marutidham Society, Sarthana Jakat Naka, Mani Nagar Society,
-                  Surat, Gujarat 395006
+                  Varachha, Surat, Gujarat 395013
                 </span>
               </li>
               <li className="flex items-center gap-3">
