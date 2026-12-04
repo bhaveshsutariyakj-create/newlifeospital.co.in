@@ -41,6 +41,7 @@ import {
   Video,
   Building2,
   Calendar,
+  Hospital,
 } from "lucide-react";
 
 const DOCTOR_NAME = "Dr. Shilpa Sutariya";
@@ -2581,87 +2582,178 @@ const BookPage = () => {
       });
   }, []);
 
+  const onlineSteps = [
+    "Choose doctor and date",
+    "Select an available time slot",
+    "Enter patient details",
+    "Complete payment",
+    "Get confirmation and video link on WhatsApp",
+    "Join the video consultation at your time from the link",
+  ];
+
+  const clinicSteps = [
+    "Choose date",
+    "Select morning or evening",
+    "Enter patient details",
+    "Reception confirms on WhatsApp",
+    "Visit the hospital at your session time",
+  ];
+
+  const activeSteps = consultationMode === "online" ? onlineSteps : clinicSteps;
+
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
-      <div className="w-full max-w-lg mx-auto space-y-4">
-        {/* Header */}
-        <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-100 text-center">
+    <div className="min-h-screen bg-gray-50 py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-xl mx-auto space-y-5 sm:space-y-6">
+        {/* 1. Header Card (centered) */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 text-center">
           <Link to="/" className="inline-block">
             <img
               src="/logo.png"
               alt="New Life Hospital Logo"
               width="180"
               height="52"
-              className="h-10 sm:h-12 w-auto object-contain mx-auto drop-shadow-sm"
+              className="h-11 sm:h-12 w-auto object-contain mx-auto drop-shadow-sm"
             />
           </Link>
-          <h1 className="text-lg sm:text-xl font-bold text-gray-900 mt-3">
-            New Life Hospital – Dr. Shilpa Sutariya, MD (Medicine)
+
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-3.5 tracking-tight">
+            New Life Hospital
           </h1>
-          <p className="text-xs sm:text-sm text-gray-500 mt-1">
-            Reception will confirm your appointment on WhatsApp.
-          </p>
-          <p className="text-xs text-gray-500 mt-1.5 flex items-center justify-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-            <span>Royal Arcade, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006</span>
+          <p className="text-sm sm:text-base font-medium text-gray-600 mt-1">
+            Dr. Shilpa Sutariya, MD (Medicine)
           </p>
 
-          <div className="mt-3.5 bg-blue-50/80 border border-blue-100 rounded-xl p-3 text-xs sm:text-sm text-gray-700">
-            <div className="flex items-center justify-center gap-1.5 font-semibold text-gray-900 mb-0.5">
-              <Clock className="w-4 h-4 text-primary" />
-              <span>Clinic Timings</span>
-            </div>
-            <p className="text-gray-600">
-              Morning 10–1, Evening 6–8{" "}
-              <span className="font-semibold text-amber-700">
-                (Sunday morning only)
-              </span>
-            </p>
-          </div>
-
-          <div className="mt-4">
-            <a
-              href="tel:8140038191"
-              className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-sm transition-all w-full sm:w-auto"
-            >
-              <PhoneCall className="w-4 h-4" />
-              Call 8140038191
-            </a>
-          </div>
-        </div>
-
-        {/* Appointment Form Card */}
-        <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-gray-100">
-          {(isOnlineEnabled || consultationMode === "online") && (
-            <div className="flex bg-gray-100 p-1 rounded-xl mb-6">
-              <button
-                type="button"
-                onClick={() => setConsultationMode("clinic")}
-                className={`flex-1 py-2.5 px-3 rounded-lg font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                  consultationMode === "clinic"
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                <Building2 className="w-4 h-4" />
-                In-clinic
-              </button>
-              <button
-                type="button"
-                onClick={() => setConsultationMode("online")}
-                className={`flex-1 py-2.5 px-3 rounded-lg font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                  consultationMode === "online"
-                    ? "bg-white text-primary shadow-sm"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                <Video className="w-4 h-4" />
-                Online video consultation
-              </button>
+          {isOnlineEnabled && (
+            <div className="mt-3.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-50 border border-green-200 text-green-700 text-xs sm:text-sm font-semibold">
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              Online consultation available
             </div>
           )}
 
-          <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6">
+          <div className="mt-5 pt-4 border-t border-gray-100 space-y-2.5 text-xs sm:text-sm text-gray-600">
+            <p className="flex items-center justify-center gap-1.5">
+              <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
+              <span>Royal Arcade, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006</span>
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="w-4 h-4 text-primary flex-shrink-0" />
+                <span>
+                  Morning 10–1, Evening 6–8{" "}
+                  <span className="font-semibold text-amber-700">(Sun morning only)</span>
+                </span>
+              </span>
+              <a
+                href="tel:8140038191"
+                className="inline-flex items-center gap-1.5 text-green-700 hover:text-green-800 font-semibold"
+              >
+                <PhoneCall className="w-4 h-4 flex-shrink-0" />
+                <span>Call 8140038191</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 2 & 3. Consultation Type Selector + Numbered Process */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 space-y-5">
+          {(isOnlineEnabled || consultationMode === "online") && (
+            <div>
+              <h2 className="text-sm sm:text-base font-bold text-gray-900 mb-3">
+                Select consultation type
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <button
+                  type="button"
+                  aria-pressed={consultationMode === "clinic"}
+                  onClick={() => setConsultationMode("clinic")}
+                  className={`flex flex-col items-center justify-center gap-3 p-5 sm:p-6 rounded-2xl border-2 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                    consultationMode === "clinic"
+                      ? "bg-blue-50/90 border-primary shadow-sm"
+                      : "bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                  }`}
+                >
+                  <div
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
+                      consultationMode === "clinic"
+                        ? "bg-primary/15 text-primary"
+                        : "bg-gray-100 text-gray-500"
+                    }`}
+                  >
+                    <Hospital className="w-6 h-6" />
+                  </div>
+                  <span
+                    className={`text-base font-bold ${
+                      consultationMode === "clinic" ? "text-primary" : "text-gray-800"
+                    }`}
+                  >
+                    In-clinic
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-pressed={consultationMode === "online"}
+                  onClick={() => setConsultationMode("online")}
+                  className={`flex flex-col items-center justify-center gap-3 p-5 sm:p-6 rounded-2xl border-2 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                    consultationMode === "online"
+                      ? "bg-blue-50/90 border-primary shadow-sm"
+                      : "bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                  }`}
+                >
+                  <div
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
+                      consultationMode === "online"
+                        ? "bg-primary/15 text-primary"
+                        : "bg-gray-100 text-gray-500"
+                    }`}
+                  >
+                    <Video className="w-6 h-6" />
+                  </div>
+                  <span
+                    className={`text-base font-bold ${
+                      consultationMode === "online" ? "text-primary" : "text-gray-800"
+                    }`}
+                  >
+                    Online video
+                  </span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Numbered Process */}
+          <div className="bg-gray-50/90 border border-gray-200/80 rounded-2xl p-4 sm:p-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
+              {consultationMode === "online"
+                ? "Online video process"
+                : "In-clinic visit process"}
+            </p>
+            <ol className="space-y-2">
+              {activeSteps.map((step, index) => (
+                <li
+                  key={step}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700 leading-relaxed"
+                >
+                  <span className="w-5 h-5 rounded-full bg-primary/10 text-primary font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+                    {index + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+
+            {consultationMode === "online" && (
+              <p className="mt-3.5 pt-3 border-t border-gray-200/80 text-xs sm:text-sm font-medium text-primary flex items-center gap-2">
+                <CreditCard className="w-4 h-4 flex-shrink-0" />
+                <span>Consultation fee shown before payment</span>
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* 4. Existing Booking Form Card */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100">
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-5 sm:mb-6">
             {consultationMode === "online"
               ? "Online Video Consultation"
               : "Appointment Details"}
