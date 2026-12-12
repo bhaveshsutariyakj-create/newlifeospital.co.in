@@ -349,26 +349,46 @@ const Navbar = () => {
                 key={link.name}
                 className={link.dropdown ? "relative group" : ""}
               >
-                <Link
-                  to={link.href}
-                  className="text-gray-600 hover:text-primary transition-colors text-sm font-medium py-6 flex items-center gap-1"
-                >
-                  {link.name}
-                  {link.dropdown && <ChevronRight size={14} className="rotate-90" />}
-                </Link>
+                {link.href === "/services" ? (
+                  <a
+                    href="/services"
+                    className="text-gray-600 hover:text-primary transition-colors text-sm font-medium py-6 flex items-center gap-1"
+                  >
+                    {link.name}
+                    {link.dropdown && <ChevronRight size={14} className="rotate-90" />}
+                  </a>
+                ) : (
+                  <Link
+                    to={link.href}
+                    className="text-gray-600 hover:text-primary transition-colors text-sm font-medium py-6 flex items-center gap-1"
+                  >
+                    {link.name}
+                    {link.dropdown && <ChevronRight size={14} className="rotate-90" />}
+                  </Link>
+                )}
                 
                 {link.dropdown && (
                   <div className="absolute top-full left-0 -mt-2 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 overflow-hidden z-50">
                     <div className="py-2">
-                      {link.dropdown.map((subItem) => (
-                        <Link
-                          key={subItem.name}
-                          to={subItem.href}
-                          className="block px-5 py-3 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
-                        >
-                          {subItem.name}
-                        </Link>
-                      ))}
+                      {link.dropdown.map((subItem) =>
+                        subItem.href === "/services" ? (
+                          <a
+                            key={subItem.name}
+                            href="/services"
+                            className="block px-5 py-3 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                          >
+                            {subItem.name}
+                          </a>
+                        ) : (
+                          <Link
+                            key={subItem.name}
+                            to={subItem.href}
+                            className="block px-5 py-3 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                          >
+                            {subItem.name}
+                          </Link>
+                        )
+                      )}
                     </div>
                   </div>
                 )}
@@ -419,20 +439,35 @@ const Navbar = () => {
                 <div key={link.name}>
                   {link.dropdown ? (
                     <div className="space-y-1">
-                      <div className="px-3 py-2 text-base font-semibold text-gray-900 border-b border-gray-100/50">
+                      <a
+                        href={link.href}
+                        onClick={handleNavClick}
+                        className="block px-3 py-2 text-base font-semibold text-gray-900 hover:text-primary border-b border-gray-100/50"
+                      >
                         {link.name}
-                      </div>
+                      </a>
                       <div className="pl-4 space-y-1 mt-1">
-                        {link.dropdown.map((subItem) => (
-                          <Link
-                            key={subItem.name}
-                            to={subItem.href}
-                            onClick={handleNavClick}
-                            className="block px-3 py-2.5 rounded-md text-[15px] font-medium text-gray-600 hover:text-primary hover:bg-primary/5"
-                          >
-                            {subItem.name}
-                          </Link>
-                        ))}
+                        {link.dropdown.map((subItem) =>
+                          subItem.href === "/services" ? (
+                            <a
+                              key={subItem.name}
+                              href="/services"
+                              onClick={handleNavClick}
+                              className="block px-3 py-2.5 rounded-md text-[15px] font-medium text-gray-600 hover:text-primary hover:bg-primary/5"
+                            >
+                              {subItem.name}
+                            </a>
+                          ) : (
+                            <Link
+                              key={subItem.name}
+                              to={subItem.href}
+                              onClick={handleNavClick}
+                              className="block px-3 py-2.5 rounded-md text-[15px] font-medium text-gray-600 hover:text-primary hover:bg-primary/5"
+                            >
+                              {subItem.name}
+                            </Link>
+                          )
+                        )}
                       </div>
                     </div>
                   ) : (
@@ -827,7 +862,7 @@ const AchievementsSection = () => {
   );
 };
 
-const Services = () => {
+const Services = ({ preview = false }: { preview?: boolean }) => {
   const [selectedService, setSelectedService] = useState<any>(null);
 
   const servicesList = [
@@ -905,7 +940,7 @@ const Services = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
-          {servicesList.map((service, index) => (
+          {(preview ? servicesList.slice(0, 6) : servicesList).map((service, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
@@ -942,6 +977,17 @@ const Services = () => {
             </motion.div>
           ))}
         </div>
+
+        {preview && (
+          <div className="mt-10 md:mt-12 text-center">
+            <a
+              href="/services"
+              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base transition-all shadow-md shadow-primary/25 hover:shadow-lg hover:-translate-y-0.5"
+            >
+              View all services →
+            </a>
+          </div>
+        )}
       </div>
 
       {/* Service Modal Popup */}
@@ -2852,6 +2898,15 @@ const BookPage = () => {
             <AppointmentForm />
           )}
         </div>
+
+        <div className="text-center pt-1">
+          <a
+            href="/services"
+            className="text-xs sm:text-sm text-gray-500 hover:text-primary underline underline-offset-4 transition-colors"
+          >
+            See our services
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -3628,21 +3683,30 @@ const Footer = () => {
                 { name: "Book Appointment", href: "/book" },
               ].map((link) => (
                 <li key={link.name}>
-                  <Link
-                    to={link.href}
-                    onClick={
-                      link.href === "/book"
-                        ? () =>
-                            track("book_appointment_click", {
-                              button_location: "footer",
-                              booking_type: "in_clinic",
-                            })
-                        : undefined
-                    }
-                    className="text-gray-400 hover:text-white transition-colors text-sm block"
-                  >
-                    {link.name}
-                  </Link>
+                  {link.href === "/services" ? (
+                    <a
+                      href="/services"
+                      className="text-gray-400 hover:text-white transition-colors text-sm block"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      onClick={
+                        link.href === "/book"
+                          ? () =>
+                              track("book_appointment_click", {
+                                button_location: "footer",
+                                booking_type: "in_clinic",
+                              })
+                          : undefined
+                      }
+                      className="text-gray-400 hover:text-white transition-colors text-sm block"
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -4183,6 +4247,7 @@ function AppContent() {
               <>
                 <Hero />
                 <DoctorProfile />
+                <Services preview />
                 <LocationSection />
                 <BookingSection />
               </>
