@@ -1,26 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/awards",
-      "destination": "https://www.newlifehospital.co.in/",
-      "statusCode": 301
-    },
-    {
-      "source": "/awards/",
-      "destination": "https://www.newlifehospital.co.in/",
-      "statusCode": 301
-    },
-    {
-      "source": "/health-check",
-      "destination": "https://www.newlifehospital.co.in/services",
-      "statusCode": 301
-    },
-    {
-      "source": "/health-check/",
-      "destination": "https://www.newlifehospital.co.in/services",
-      "statusCode": 301
-    },
-    {
       "source": "/:path*",
       "has": [
         {

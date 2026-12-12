@@ -25,9 +25,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.newlifehospital.co.in/awards</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.newlifehospital.co.in/reviews</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.newlifehospital.co.in/health-check</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
