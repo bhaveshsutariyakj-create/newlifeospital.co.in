@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { track, trackPageView, initDebugMode } from "./lib/analytics";
+import { LocalSeoPage, LOCAL_SEO_LINKS } from "./pages/LocalSeoPages";
 import {
   BrowserRouter as Router,
   Routes,
@@ -309,6 +310,7 @@ const Navbar = () => {
       href: "/services",
       dropdown: [
         { name: "All Services", href: "/services" },
+        ...LOCAL_SEO_LINKS.map((item) => ({ name: item.navLabel, href: item.path })),
         { name: "Our Treatment Philosophy", href: "/treatment-philosophy" }
       ]
     },
@@ -368,27 +370,17 @@ const Navbar = () => {
                 )}
                 
                 {link.dropdown && (
-                  <div className="absolute top-full left-0 -mt-2 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 overflow-hidden z-50">
+                  <div className="absolute top-full left-0 -mt-2 w-72 bg-white rounded-2xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 overflow-hidden z-50">
                     <div className="py-2">
-                      {link.dropdown.map((subItem) =>
-                        subItem.href === "/services" ? (
-                          <a
-                            key={subItem.name}
-                            href="/services"
-                            className="block px-5 py-3 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
-                          >
-                            {subItem.name}
-                          </a>
-                        ) : (
-                          <Link
-                            key={subItem.name}
-                            to={subItem.href}
-                            className="block px-5 py-3 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
-                          >
-                            {subItem.name}
-                          </Link>
-                        )
-                      )}
+                      {link.dropdown.map((subItem) => (
+                        <a
+                          key={subItem.name}
+                          href={subItem.href}
+                          className="block px-5 py-2.5 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
+                        >
+                          {subItem.name}
+                        </a>
+                      ))}
                     </div>
                   </div>
                 )}
@@ -447,27 +439,16 @@ const Navbar = () => {
                         {link.name}
                       </a>
                       <div className="pl-4 space-y-1 mt-1">
-                        {link.dropdown.map((subItem) =>
-                          subItem.href === "/services" ? (
-                            <a
-                              key={subItem.name}
-                              href="/services"
-                              onClick={handleNavClick}
-                              className="block px-3 py-2.5 rounded-md text-[15px] font-medium text-gray-600 hover:text-primary hover:bg-primary/5"
-                            >
-                              {subItem.name}
-                            </a>
-                          ) : (
-                            <Link
-                              key={subItem.name}
-                              to={subItem.href}
-                              onClick={handleNavClick}
-                              className="block px-3 py-2.5 rounded-md text-[15px] font-medium text-gray-600 hover:text-primary hover:bg-primary/5"
-                            >
-                              {subItem.name}
-                            </Link>
-                          )
-                        )}
+                        {link.dropdown.map((subItem) => (
+                          <a
+                            key={subItem.name}
+                            href={subItem.href}
+                            onClick={handleNavClick}
+                            className="block px-3 py-2 rounded-md text-[15px] font-medium text-gray-600 hover:text-primary hover:bg-primary/5"
+                          >
+                            {subItem.name}
+                          </a>
+                        ))}
                       </div>
                     </div>
                   ) : (
@@ -755,6 +736,15 @@ const DoctorProfile = () => {
                 Treatments
               </div>
             </div>
+            <div className="mt-5">
+              <a
+                href="/dr-shilpa-sutariya-md-physician-surat"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                <span>View MD Physician Profile &amp; Qualifications</span>
+                <ChevronRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </motion.div>
       </div>
@@ -978,8 +968,27 @@ const Services = ({ preview = false }: { preview?: boolean }) => {
           ))}
         </div>
 
+        {/* Specialized Local Care Guides */}
+        <div className="mt-10 md:mt-12 bg-white rounded-2xl md:rounded-3xl p-5 sm:p-7 border border-gray-100 shadow-sm">
+          <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 text-center sm:text-left">
+            Specialized Medical Care in Varachha, Surat
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
+            {LOCAL_SEO_LINKS.map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-gray-50 hover:bg-blue-50/70 border border-gray-200/80 hover:border-primary/30 text-xs sm:text-sm font-semibold text-gray-800 hover:text-primary transition-all"
+              >
+                <span>{item.navLabel}</span>
+                <ChevronRight className="w-4 h-4 flex-shrink-0 text-gray-400" />
+              </a>
+            ))}
+          </div>
+        </div>
+
         {preview && (
-          <div className="mt-10 md:mt-12 text-center">
+          <div className="mt-8 md:mt-10 text-center">
             <a
               href="/services"
               className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base transition-all shadow-md shadow-primary/25 hover:shadow-lg hover:-translate-y-0.5"
@@ -3090,18 +3099,18 @@ const PrivacyPolicyPage = () => {
 const AboutPage = () => {
   useEffect(() => {
     document.title =
-      "About Dr. Shilpa Sutariya | Best Diabetes Specialist in Surat";
+      "About Dr. Shilpa B. Sutariya | MD Physician in Varachha, Surat";
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "Learn about Dr. Shilpa Sutariya, MD (Medicine), a trusted Consultant Physician & best Diabetes Doctor specializing in diabetes care and heart health in Surat.",
+        "Learn about Dr. Shilpa B. Sutariya, MD (Medicine), Consultant Physician and Diabetologist specializing in diabetes, metabolic health, and general medicine in Varachha, Surat.",
       );
     } else {
       const meta = document.createElement("meta");
       meta.name = "description";
       meta.content =
-        "Learn about Dr. Shilpa Sutariya, MD (Medicine), a trusted Consultant Physician & best Diabetes Doctor specializing in diabetes care and heart health in Surat.";
+        "Learn about Dr. Shilpa B. Sutariya, MD (Medicine), Consultant Physician and Diabetologist specializing in diabetes, metabolic health, and general medicine in Varachha, Surat.";
       document.head.appendChild(meta);
     }
   }, []);
@@ -3658,7 +3667,7 @@ const Footer = () => {
   return (
     <footer className="bg-gray-900 text-white pt-16 pb-8 md:pt-20 md:pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-10 md:gap-12 mb-12 md:mb-16 border-b border-white/10 pb-12 md:pb-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16 border-b border-white/10 pb-12 md:pb-16">
           <div>
             <div className="flex items-center gap-3 mb-4 md:mb-6 -ml-2">
               <img src="/logo.png" alt="New Life Hospital Logo" className="h-10 md:h-12 w-auto bg-white rounded-lg p-1 shadow-sm object-contain" />
@@ -3668,13 +3677,13 @@ const Footer = () => {
               </span>
             </div>
             <p className="text-gray-400 leading-relaxed text-sm max-w-xs">
-              Providing premium, patient-centered healthcare services with a
+              Providing patient-centered healthcare services with a
               focus on holistic well-being and modern medical practices.
             </p>
           </div>
           <div>
             <h4 className="font-bold mb-6 text-lg">Quick Links</h4>
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               {[
                 { name: "Home", href: "/" },
                 { name: "Profile", href: "/#profile" },
@@ -3707,6 +3716,21 @@ const Footer = () => {
                       {link.name}
                     </Link>
                   )}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-bold mb-6 text-lg">Specialties</h4>
+            <ul className="space-y-3.5">
+              {LOCAL_SEO_LINKS.map((item) => (
+                <li key={item.path}>
+                  <a
+                    href={item.path}
+                    className="text-gray-400 hover:text-white transition-colors text-sm block"
+                  >
+                    {item.navLabel}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -4324,6 +4348,26 @@ function AppContent() {
                 <PrivacyPolicyPage />
               </div>
             }
+          />
+          <Route
+            path="/dr-shilpa-sutariya-md-physician-surat"
+            element={<LocalSeoPage slug="dr-shilpa-sutariya-md-physician-surat" />}
+          />
+          <Route
+            path="/diabetes-specialist-surat"
+            element={<LocalSeoPage slug="diabetes-specialist-surat" />}
+          />
+          <Route
+            path="/thyroid-bp-treatment-surat"
+            element={<LocalSeoPage slug="thyroid-bp-treatment-surat" />}
+          />
+          <Route
+            path="/fever-dengue-malaria-typhoid-treatment-surat"
+            element={<LocalSeoPage slug="fever-dengue-malaria-typhoid-treatment-surat" />}
+          />
+          <Route
+            path="/hospital-ipd-varachha-surat"
+            element={<LocalSeoPage slug="hospital-ipd-varachha-surat" />}
           />
         </Routes>
       </main>
