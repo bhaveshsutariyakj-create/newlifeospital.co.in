@@ -3718,14 +3718,13 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="w-6 h-6 text-primary shrink-0 mt-0.5" />
                 <span className="leading-tight">
-                  4th floor, Royal Arcade, 428–431, Opp. Sarthana Nature Park,
-                  Marutidham Society, Sarthana Jakat Naka, Mani Nagar Society,
-                  Varachha, Surat, Gujarat 395006
+                  428-431, 4th Floor, Royal Arcade, Opp. Sarthana Nature Park,
+                  Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <PhoneCall className="w-5 h-5 text-primary shrink-0" />
-                <span>{DISPLAY_PHONE}</span>
+                <span>+91 81400 38191</span>
               </li>
               <li className="flex items-center gap-3">
                 <MessageCircle className="w-5 h-5 text-accent shrink-0" />
@@ -3735,10 +3734,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-gray-500 text-sm">
-          <p>
-            &copy; {new Date().getFullYear()} {DOCTOR_NAME} Clinic. All rights
-            reserved.
-          </p>
+          <p>&copy; 2026 New Life Hospital, Surat. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link to="/terms" className="text-gray-400 hover:text-white transition-colors">
               Terms of Service
