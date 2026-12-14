@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { track, trackPageView, initDebugMode } from "./lib/analytics";
+import { useSeo, ROUTE_SEO } from "./lib/seo";
 import { LocalSeoPage, LOCAL_SEO_LINKS } from "./pages/LocalSeoPages";
 import {
   BrowserRouter as Router,
@@ -2922,10 +2923,6 @@ const BookPage = () => {
 };
 
 const RefundPolicyPage = () => {
-  useEffect(() => {
-    document.title = "Refund Policy | New Life Hospital";
-  }, []);
-
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
       <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-gray-100 space-y-6">
@@ -2958,10 +2955,6 @@ const RefundPolicyPage = () => {
 };
 
 const TermsPage = () => {
-  useEffect(() => {
-    document.title = "Terms of Service | New Life Hospital";
-  }, []);
-
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
       <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-gray-100 space-y-6">
@@ -2998,10 +2991,6 @@ const TermsPage = () => {
 };
 
 const PrivacyPolicyPage = () => {
-  useEffect(() => {
-    document.title = "Privacy Policy | New Life Hospital";
-  }, []);
-
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
       <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-gray-100 space-y-6">
@@ -3097,24 +3086,6 @@ const PrivacyPolicyPage = () => {
 };
 
 const AboutPage = () => {
-  useEffect(() => {
-    document.title =
-      "About Dr. Shilpa B. Sutariya | MD Physician in Varachha, Surat";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Learn about Dr. Shilpa B. Sutariya, MD (Medicine), Consultant Physician and Diabetologist specializing in diabetes, metabolic health, and general medicine in Varachha, Surat.",
-      );
-    } else {
-      const meta = document.createElement("meta");
-      meta.name = "description";
-      meta.content =
-        "Learn about Dr. Shilpa B. Sutariya, MD (Medicine), Consultant Physician and Diabetologist specializing in diabetes, metabolic health, and general medicine in Varachha, Surat.";
-      document.head.appendChild(meta);
-    }
-  }, []);
-
   const containerVars = {
     hidden: { opacity: 0 },
     show: { opacity: 1, transition: { staggerChildren: 0.1 } },
@@ -4197,22 +4168,13 @@ const TreatmentPhilosophy = () => {
 const ScrollToTop = () => {
   const { pathname, search, hash } = useLocation();
   const isFirstRouteRef = useRef(true);
+  const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+
+  useSeo(ROUTE_SEO[cleanPath] || null);
 
   useEffect(() => {
     initDebugMode();
   }, [search]);
-
-  useEffect(() => {
-    const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-    const canonicalUrl = `https://www.newlifehospital.co.in${cleanPath}`;
-    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement("link");
-      canonicalLink.rel = "canonical";
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.href = canonicalUrl;
-  }, [pathname]);
 
   useEffect(() => {
     if (isFirstRouteRef.current) {

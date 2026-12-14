@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import {
   CalendarClock,
@@ -12,6 +12,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { track } from "../lib/analytics";
+import { useSeo, CANONICAL_ORIGIN } from "../lib/seo";
 
 export type LocalSeoSlug =
   | "dr-shilpa-sutariya-md-physician-surat"
@@ -96,7 +97,6 @@ const HOSPITAL_ADDRESS =
   "428-431, 4th Floor, Royal Arcade, Opp. Sarthana Nature Park, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006";
 const HOSPITAL_PHONE_DISPLAY = "+91 81400 38191";
 const HOSPITAL_PHONE_HREF = "tel:+918140038191";
-const CANONICAL_ORIGIN = "https://www.newlifehospital.co.in";
 
 const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
   "dr-shilpa-sutariya-md-physician-surat": {
@@ -104,11 +104,11 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
     path: "/dr-shilpa-sutariya-md-physician-surat",
     title: "Dr. Shilpa B. Sutariya – MD Physician in Varachha, Surat | New Life Hospital",
     metaDescription:
-      "Consult Dr. Shilpa B. Sutariya, M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Leonel Opie & Diabetes – India at New Life Hospital, Sarthana Jakat Naka, Varachha, Surat.",
+      "Consult Dr. Shilpa B. Sutariya, M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Lionel Opie & Diabetes – India at New Life Hospital, Sarthana Jakat Naka, Varachha, Surat.",
     badge: "Consultant Physician & Diabetologist",
     h1: "Dr. Shilpa B. Sutariya – MD Physician in Varachha, Surat",
     subtitle:
-      "M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Leonel Opie & Diabetes – India",
+      "M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Lionel Opie & Diabetes – India",
     introParagraphs: [
       "Dr. Shilpa B. Sutariya is a qualified Consultant Physician (M.D. Medicine) practicing at New Life Hospital in Sarthana Jakat Naka, Varachha, Surat. With over 17 years of clinical experience in internal medicine, diabetes, and metabolic care, she serves patients across Varachha, Sarthana, Nana Varachha, Mota Varachha, and surrounding areas of Surat.",
       "Her clinical approach focuses on thorough diagnosis, evidence-based medical treatment, clear patient communication, and practical lifestyle guidance for both acute medical illnesses and long-term chronic conditions.",
@@ -126,7 +126,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
           "Structured training in Type 1 and Type 2 diabetes management, HbA1c control, insulin therapy, and prevention of diabetic complications.",
       },
       {
-        title: "Fellow Leonel Opie & Diabetes – India",
+        title: "Fellow Lionel Opie & Diabetes – India",
         description:
           "Academic fellowship focus on cardiometabolic health, hypertension, lipid disorders, and comprehensive diabetes care.",
       },
@@ -147,7 +147,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
       {
         question: "What are the qualifications of Dr. Shilpa B. Sutariya?",
         answer:
-          "Dr. Shilpa B. Sutariya holds an M.D. (Medicine), a PG Diploma in Advanced Diabetes Care, and is a Fellow Leonel Opie & Diabetes – India.",
+          "Dr. Shilpa B. Sutariya holds an M.D. (Medicine), a PG Diploma in Advanced Diabetes Care, and is a Fellow Lionel Opie & Diabetes – India.",
       },
       {
         question: "Where does Dr. Shilpa B. Sutariya consult in Surat?",
@@ -173,7 +173,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
     gujaratiHeading: "ડૉ. શિલ્પા બી. સુતરિયા – એમ.ડી. ફિઝિશિયન, વરાછા, સુરત",
     gujaratiIntro: [
       "ડૉ. શિલ્પા બી. સુતરિયા ન્યુ લાઈફ હોસ્પિટલ, સરથાણા જકાતનાકા, વરાછા, સુરત ખાતે અનુભવી એમ.ડી. (મેડિસિન) કન્સલ્ટન્ટ ફિઝિશિયન અને ડાયાબિટીસ નિષ્ણાત છે. તેઓ વરાછા, સરથાણા, નાના વરાછા, મોટા વરાછા અને સમગ્ર સુરતના દર્દીઓને વિશ્વસનીય તબીબી સારવાર પૂરી પાડે છે.",
-      "તેમની શૈક્ષણિક લાયકાત M.D. (Medicine), PG Diploma in Advanced Diabetes Care અને Fellow Leonel Opie & Diabetes – India છે. ડાયાબિટીસ, થાઇરોઇડ, બ્લડ પ્રેશર, તાવ અને અન્ય સામાન્ય તથા જટિલ રોગોની વૈજ્ઞાનિક નિદાન અને સારવાર ઉપલબ્ધ છે.",
+      "તેમની શૈક્ષણિક લાયકાત M.D. (Medicine), PG Diploma in Advanced Diabetes Care અને Fellow Lionel Opie & Diabetes – India છે. ડાયાબિટીસ, થાઇરોઇડ, બ્લડ પ્રેશર, તાવ અને અન્ય સામાન્ય તથા જટિલ રોગોની વૈજ્ઞાનિક નિદાન અને સારવાર ઉપલબ્ધ છે.",
     ],
     gujaratiHighlightsHeading: "મુખ્ય સારવાર અને સુવિધાઓ",
     gujaratiHighlights: [
@@ -186,7 +186,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
       {
         question: "ડૉ. શિલ્પા બી. સુતરિયાની લાયકાત શું છે?",
         answer:
-          "ડૉ. શિલ્પા બી. સુતરિયા M.D. (Medicine), PG Diploma in Advanced Diabetes Care અને Fellow Leonel Opie & Diabetes – India ધરાવે છે.",
+          "ડૉ. શિલ્પા બી. સુતરિયા M.D. (Medicine), PG Diploma in Advanced Diabetes Care અને Fellow Lionel Opie & Diabetes – India ધરાવે છે.",
       },
       {
         question: "ન્યુ લાઈફ હોસ્પિટલનો ઓપીડી (OPD) સમય શું છે?",
@@ -636,159 +636,62 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
   },
 };
 
-const upsertMetaTag = (
-  selector: string,
-  attrName: "name" | "property",
-  attrValue: string,
-  content: string
-) => {
-  let tag = document.querySelector<HTMLMetaElement>(selector);
-  if (!tag) {
-    tag = document.createElement("meta");
-    tag.setAttribute(attrName, attrValue);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute("content", content);
-};
-
 export const LocalSeoPage = ({ slug }: { slug: LocalSeoSlug }) => {
   const page = PAGE_DATA[slug];
   const canonicalUrl = `${CANONICAL_ORIGIN}${page.path}`;
   const relatedPages = LOCAL_SEO_LINKS.filter((item) => item.slug !== slug);
+  const allFaqs = [...page.faqsEn, ...page.faqsGu];
 
-  useEffect(() => {
-    document.title = page.title;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      mainEntity: allFaqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ];
 
-    upsertMetaTag('meta[name="description"]', "name", "description", page.metaDescription);
-    upsertMetaTag('meta[property="og:type"]', "property", "og:type", "website");
-    upsertMetaTag('meta[property="og:site_name"]', "property", "og:site_name", "New Life Hospital");
-    upsertMetaTag('meta[property="og:title"]', "property", "og:title", page.title);
-    upsertMetaTag('meta[property="og:description"]', "property", "og:description", page.metaDescription);
-    upsertMetaTag('meta[property="og:url"]', "property", "og:url", canonicalUrl);
-    upsertMetaTag('meta[property="og:image"]', "property", "og:image", `${CANONICAL_ORIGIN}/doctor.jpg`);
-    upsertMetaTag('meta[property="og:locale"]', "property", "og:locale", "en_IN");
-    upsertMetaTag('meta[name="twitter:title"]', "name", "twitter:title", page.title);
-    upsertMetaTag('meta[name="twitter:description"]', "name", "twitter:description", page.metaDescription);
-
-    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement("link");
-      canonicalLink.rel = "canonical";
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.href = canonicalUrl;
-
-    const allFaqs = [...page.faqsEn, ...page.faqsGu];
-    const graph: Record<string, unknown>[] = [
-      {
-        "@type": ["Hospital", "MedicalClinic"],
+  if (page.includePhysicianSchema) {
+    graph.push({
+      "@type": "Physician",
+      "@id": `${CANONICAL_ORIGIN}/#physician`,
+      name: "Dr. Shilpa B. Sutariya",
+      honorificPrefix: "Dr.",
+      jobTitle: "Consultant Physician (M.D. Medicine) & Diabetologist",
+      description:
+        "M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Lionel Opie & Diabetes – India",
+      hasCredential: [
+        "M.D. (Medicine)",
+        "PG Diploma in Advanced Diabetes Care",
+        "Fellow Lionel Opie & Diabetes – India",
+      ],
+      medicalSpecialty: ["Diabetes", "Internal Medicine"],
+      telephone: "+91 81400 38191",
+      image: `${CANONICAL_ORIGIN}/doctor.jpg`,
+      url: canonicalUrl,
+      worksFor: {
+        "@type": "Hospital",
         "@id": `${CANONICAL_ORIGIN}/#hospital`,
         name: "New Life Hospital",
-        alternateName: "NewLife Hospital Surat & Diabetes Center",
-        url: canonicalUrl,
-        telephone: "+91 81400 38191",
-        image: `${CANONICAL_ORIGIN}/doctor.jpg`,
-        logo: `${CANONICAL_ORIGIN}/logo.png`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress:
-            "428-431, 4th Floor, Royal Arcade, Opp. Sarthana Nature Park, Sarthana Jakat Naka, Varachha",
-          addressLocality: "Surat",
-          addressRegion: "Gujarat",
-          postalCode: "395006",
-          addressCountry: "IN",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 21.2286704,
-          longitude: 72.8954458,
-        },
-        openingHours: "Mo-Su 00:00-23:59",
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday",
-            ],
-            opens: "10:00",
-            closes: "13:00",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ],
-            opens: "18:00",
-            closes: "20:00",
-          },
-        ],
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${canonicalUrl}#faq`,
-        mainEntity: allFaqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
-    ];
+    });
+  }
 
-    if (page.includePhysicianSchema) {
-      graph.push({
-        "@type": "Physician",
-        "@id": `${CANONICAL_ORIGIN}/#physician`,
-        name: "Dr. Shilpa B. Sutariya",
-        honorificPrefix: "Dr.",
-        jobTitle: "Consultant Physician (M.D. Medicine) & Diabetologist",
-        description:
-          "M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Leonel Opie & Diabetes – India",
-        hasCredential: [
-          "M.D. (Medicine)",
-          "PG Diploma in Advanced Diabetes Care",
-          "Fellow Leonel Opie & Diabetes – India",
-        ],
-        medicalSpecialty: ["InternalMedicine", "Endocrine", "PrimaryCare"],
-        telephone: "+91 81400 38191",
-        image: `${CANONICAL_ORIGIN}/doctor.jpg`,
-        url: canonicalUrl,
-        worksFor: {
-          "@id": `${CANONICAL_ORIGIN}/#hospital`,
-        },
-      });
-    }
-
-    const existingScript = document.querySelector('script[data-local-seo-ld="true"]');
-    if (existingScript) {
-      existingScript.remove();
-    }
-    const ldScript = document.createElement("script");
-    ldScript.type = "application/ld+json";
-    ldScript.setAttribute("data-local-seo-ld", "true");
-    ldScript.textContent = JSON.stringify({
+  useSeo({
+    title: page.title,
+    description: page.metaDescription,
+    path: page.path,
+    jsonLd: {
       "@context": "https://schema.org",
       "@graph": graph,
-    });
-    document.head.appendChild(ldScript);
-
-    return () => {
-      ldScript.remove();
-    };
-  }, [page, canonicalUrl]);
+    },
+  });
 
   return (
     <div className="pt-20 md:pt-24 pb-16 md:pb-24 bg-gray-50/40">
