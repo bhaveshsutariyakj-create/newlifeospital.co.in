@@ -710,7 +710,7 @@ const DoctorProfile = () => {
           </div>
           <div className="text-center md:text-left flex-1">
             <div className="inline-flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider rounded-md mb-2 md:mb-3">
-              M.D (Medicine) Consultant Physician, Diabetologist & Metabolic Disease Specialist.
+              MD (Medicine) Consultant Physician, Diabetologist & Metabolic Disease Specialist.
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
               {DOCTOR_NAME}
@@ -723,7 +723,7 @@ const DoctorProfile = () => {
                 Consultant Physician, Diabetologist & Metabolic Disease Specialist, Psychosomatic Disease Expert
               </p>
               <p>
-                MD (Internist), PG Diploma in Advanced Diabetes Care (UK), Obesity Specialist (SCOPE Certified), FDI (Fellowship of Diabetes India) with 17+ years of clinical excellence in acute and chronic disease management.
+                MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India, Fellow – Lionel Opie with 17+ years of clinical excellence in acute and chronic disease management.
               </p>
 
             </div>
@@ -3008,7 +3008,7 @@ const PrivacyPolicyPage = () => {
           <p>
             <strong>New Life Hospital (Diabetes &amp; Metabolic Health Centre)</strong>
             <br />
-            Dr. Shilpa B. Sutariya, M.D. (Medicine)
+            Dr. Shilpa B. Sutariya, MD (Medicine)
             <br />
             428–431, 4th Floor, Royal Arcade, Opp. Sarthana Nature Park, Sarthana Jakat Naka, Varachha, Surat, Gujarat 395006
             <br />
@@ -3190,7 +3190,7 @@ const AboutPage = () => {
               >
                 <p className="mb-4 font-medium text-gray-800">
                   Consultant Physician, Diabetologist & Metabolic Disease Specialist, Psychosomatic Disease Expert<br/>
-                  MD (Internist), PG Diploma in Advanced Diabetes Care (UK), Obesity Specialist (SCOPE Certified), FDI (Fellowship of Diabetes India) with 20+ years of clinical excellence in acute and chronic disease management.
+                  MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India, Fellow – Lionel Opie with 20+ years of clinical excellence in acute and chronic disease management.
                 </p>
                 <ul className="space-y-2 list-disc pl-5 text-gray-600">
                   <li>Expert in the metabolic syndrome continuum, including Diabetes, MASLD, and Obesity.</li>
@@ -3266,14 +3266,20 @@ const AboutPage = () => {
                     sub: "Specialized in Internal Medicine",
                   },
                   {
-                    title: "Fellowship of Diabetes India",
+                    title: "PG Diploma in Advanced Diabetes Care (UK)",
                     sub: "Advanced Diabetes Care",
                   },
-                  { title: "PGCDM", sub: "At Indore by Dr Sunil Jain" },
-                  { title: "CCEDM", sub: "At Chennai by Dr V Mohan" },
                   {
-                    title: "Post Graduate Diploma",
-                    sub: "Royal College of Physicians (UK)",
+                    title: "SCOPE Certified Obesity Specialist",
+                    sub: "Obesity & Metabolic Health Management",
+                  },
+                  {
+                    title: "FDI – Fellowship of Diabetes India",
+                    sub: "Clinical Diabetology Fellowship",
+                  },
+                  {
+                    title: "Fellow – Lionel Opie",
+                    sub: "Cardiometabolic & Diabetes Fellowship",
                   },
                 ].map((qual, idx) => (
                   <div key={idx} className="flex gap-4 group">
@@ -4338,11 +4344,19 @@ function AppContent() {
   );
 }
 
+export function AppRoutes() {
+  return (
+    <>
+      <ScrollToTop />
+      <AppContent />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <Router>
-      <ScrollToTop />
-      <AppContent />
+      <AppRoutes />
     </Router>
   );
 }

@@ -33,7 +33,7 @@ export const LOCAL_SEO_LINKS: LocalSeoNavLink[] = [
     slug: "dr-shilpa-sutariya-md-physician-surat",
     path: "/dr-shilpa-sutariya-md-physician-surat",
     navLabel: "Dr. Shilpa B. Sutariya (MD Physician)",
-    shortDesc: "M.D. (Medicine) Physician in Varachha, Surat",
+    shortDesc: "MD (Medicine) Physician in Varachha, Surat",
   },
   {
     slug: "diabetes-specialist-surat",
@@ -98,42 +98,57 @@ const HOSPITAL_ADDRESS =
 const HOSPITAL_PHONE_DISPLAY = "+91 81400 38191";
 const HOSPITAL_PHONE_HREF = "tel:+918140038191";
 
+const DOCTOR_QUALIFICATIONS = [
+  "MD (Medicine)",
+  "PG Diploma in Advanced Diabetes Care (UK)",
+  "SCOPE Certified Obesity Specialist",
+  "FDI – Fellowship of Diabetes India",
+  "Fellow – Lionel Opie",
+] as const;
+
+const DOCTOR_QUALIFICATIONS_TEXT = DOCTOR_QUALIFICATIONS.join(", ");
+
 const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
   "dr-shilpa-sutariya-md-physician-surat": {
     slug: "dr-shilpa-sutariya-md-physician-surat",
     path: "/dr-shilpa-sutariya-md-physician-surat",
     title: "Dr. Shilpa B. Sutariya – MD Physician in Varachha, Surat | New Life Hospital",
     metaDescription:
-      "Consult Dr. Shilpa B. Sutariya, M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Lionel Opie & Diabetes – India at New Life Hospital, Sarthana Jakat Naka, Varachha, Surat.",
+      "Consult Dr. Shilpa B. Sutariya — MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India, Fellow – Lionel Opie at New Life Hospital, Sarthana Jakat Naka, Varachha, Surat.",
     badge: "Consultant Physician & Diabetologist",
     h1: "Dr. Shilpa B. Sutariya – MD Physician in Varachha, Surat",
     subtitle:
-      "M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Lionel Opie & Diabetes – India",
+      "MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India, Fellow – Lionel Opie",
     introParagraphs: [
-      "Dr. Shilpa B. Sutariya is a qualified Consultant Physician (M.D. Medicine) practicing at New Life Hospital in Sarthana Jakat Naka, Varachha, Surat. With over 17 years of clinical experience in internal medicine, diabetes, and metabolic care, she serves patients across Varachha, Sarthana, Nana Varachha, Mota Varachha, and surrounding areas of Surat.",
+      "Dr. Shilpa B. Sutariya is a qualified Consultant Physician (MD (Medicine)) practicing at New Life Hospital in Sarthana Jakat Naka, Varachha, Surat. With 17+ years of clinical experience in internal medicine, diabetes, and metabolic care, she serves patients across Varachha, Sarthana, Nana Varachha, Mota Varachha, and surrounding areas of Surat.",
       "Her clinical approach focuses on thorough diagnosis, evidence-based medical treatment, clear patient communication, and practical lifestyle guidance for both acute medical illnesses and long-term chronic conditions.",
     ],
     highlightsHeading: "Qualifications & Clinical Areas",
     highlights: [
       {
-        title: "M.D. (Medicine)",
+        title: "MD (Medicine)",
         description:
           "Postgraduate specialist training in internal medicine covering acute fevers, infections, respiratory illness, cardiac risk, and multi-system medical care.",
       },
       {
-        title: "PG Diploma in Advanced Diabetes Care",
+        title: "PG Diploma in Advanced Diabetes Care (UK)",
         description:
           "Structured training in Type 1 and Type 2 diabetes management, HbA1c control, insulin therapy, and prevention of diabetic complications.",
       },
       {
-        title: "Fellow Lionel Opie & Diabetes – India",
+        title: "SCOPE Certified Obesity Specialist",
         description:
-          "Academic fellowship focus on cardiometabolic health, hypertension, lipid disorders, and comprehensive diabetes care.",
+          "International certification in medical weight management, metabolic syndrome evaluation, and structured lifestyle-guided obesity care.",
       },
       {
-        title: "In-Clinic & Online Video Consultations",
+        title: "FDI – Fellowship of Diabetes India",
         description:
-          "Patients from Varachha, Sarthana, Nana Varachha, Mota Varachha, and across Gujarat can consult in person at Royal Arcade or via online video appointment.",
+          "Specialized clinical fellowship in comprehensive diabetes screening, complication prevention, and individualized long-term sugar control.",
+      },
+      {
+        title: "Fellow – Lionel Opie",
+        description:
+          "Academic fellowship focus on cardiometabolic health, hypertension, lipid disorders, and integrated diabetes and heart risk management.",
       },
     ],
     extraSectionHeading: "Conditions Evaluated in OPD & IPD",
@@ -147,7 +162,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
       {
         question: "What are the qualifications of Dr. Shilpa B. Sutariya?",
         answer:
-          "Dr. Shilpa B. Sutariya holds an M.D. (Medicine), a PG Diploma in Advanced Diabetes Care, and is a Fellow Lionel Opie & Diabetes – India.",
+          "Dr. Shilpa B. Sutariya holds MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India, and Fellow – Lionel Opie.",
       },
       {
         question: "Where does Dr. Shilpa B. Sutariya consult in Surat?",
@@ -172,8 +187,8 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
     ],
     gujaratiHeading: "ડૉ. શિલ્પા બી. સુતરિયા – એમ.ડી. ફિઝિશિયન, વરાછા, સુરત",
     gujaratiIntro: [
-      "ડૉ. શિલ્પા બી. સુતરિયા ન્યુ લાઈફ હોસ્પિટલ, સરથાણા જકાતનાકા, વરાછા, સુરત ખાતે અનુભવી એમ.ડી. (મેડિસિન) કન્સલ્ટન્ટ ફિઝિશિયન અને ડાયાબિટીસ નિષ્ણાત છે. તેઓ વરાછા, સરથાણા, નાના વરાછા, મોટા વરાછા અને સમગ્ર સુરતના દર્દીઓને વિશ્વસનીય તબીબી સારવાર પૂરી પાડે છે.",
-      "તેમની શૈક્ષણિક લાયકાત M.D. (Medicine), PG Diploma in Advanced Diabetes Care અને Fellow Lionel Opie & Diabetes – India છે. ડાયાબિટીસ, થાઇરોઇડ, બ્લડ પ્રેશર, તાવ અને અન્ય સામાન્ય તથા જટિલ રોગોની વૈજ્ઞાનિક નિદાન અને સારવાર ઉપલબ્ધ છે.",
+      "ડૉ. શિલ્પા બી. સુતરિયા ન્યુ લાઈફ હોસ્પિટલ, સરથાણા જકાતનાકા, વરાછા, સુરત ખાતે અનુભવી MD (Medicine) કન્સલ્ટન્ટ ફિઝિશિયન અને ડાયાબિટીસ નિષ્ણાત છે. તેઓ વરાછા, સરથાણા, નાના વરાછા, મોટા વરાછા અને સમગ્ર સુરતના દર્દીઓને વિશ્વસનીય તબીબી સારવાર પૂરી પાડે છે.",
+      "તેમની શૈક્ષણિક લાયકાત MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India અને Fellow – Lionel Opie છે. ડાયાબિટીસ, થાઇરોઇડ, બ્લડ પ્રેશર, તાવ અને અન્ય સામાન્ય તથા જટિલ રોગોની વૈજ્ઞાનિક નિદાન અને સારવાર ઉપલબ્ધ છે.",
     ],
     gujaratiHighlightsHeading: "મુખ્ય સારવાર અને સુવિધાઓ",
     gujaratiHighlights: [
@@ -186,7 +201,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
       {
         question: "ડૉ. શિલ્પા બી. સુતરિયાની લાયકાત શું છે?",
         answer:
-          "ડૉ. શિલ્પા બી. સુતરિયા M.D. (Medicine), PG Diploma in Advanced Diabetes Care અને Fellow Lionel Opie & Diabetes – India ધરાવે છે.",
+          "ડૉ. શિલ્પા બી. સુતરિયા MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India અને Fellow – Lionel Opie ધરાવે છે.",
       },
       {
         question: "ન્યુ લાઈફ હોસ્પિટલનો ઓપીડી (OPD) સમય શું છે?",
@@ -218,7 +233,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
     subtitle:
       "Structured Diabetes Care, HbA1c Monitoring, Diet Counselling, Insulin Management & Online Follow-ups",
     introParagraphs: [
-      "Managing diabetes effectively requires consistent blood sugar monitoring, individualized medication planning, and sustainable nutrition habits. At New Life Hospital in Sarthana Jakat Naka, Varachha, Surat, Dr. Shilpa B. Sutariya (M.D. Medicine, PG Diploma in Advanced Diabetes Care) provides structured diabetes care for patients from Varachha, Sarthana, Nana Varachha, Mota Varachha, and across Surat.",
+      "Managing diabetes effectively requires consistent blood sugar monitoring, individualized medication planning, and sustainable nutrition habits. At New Life Hospital in Sarthana Jakat Naka, Varachha, Surat, Dr. Shilpa B. Sutariya (MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India, Fellow – Lionel Opie) provides structured diabetes care for patients from Varachha, Sarthana, Nana Varachha, Mota Varachha, and across Surat.",
       "Whether you are newly diagnosed with Type 2 diabetes, need help optimizing HbA1c levels, or require safe insulin dose titration and regular follow-ups, our care plan is tailored to your daily routine and health profile.",
     ],
     highlightsHeading: "Our Diabetes Care Services",
@@ -388,7 +403,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
     gujaratiHeading: "થાઇરોઇડ, બ્લડ પ્રેશર (BP) અને કોલેસ્ટ્રોલની સારવાર – વરાછા, સુરત",
     gujaratiIntro: [
       "થાઇરોઇડ, હાઈ બ્લડ પ્રેશર (BP) અને કોલેસ્ટ્રોલની સમસ્યા ઘણીવાર શરૂઆતમાં કોઈ મોટા લક્ષણ વગર વધે છે. ન્યુ લાઈફ હોસ્પિટલ, સરથાણા જકાતનાકા, વરાછા, સુરત ખાતે વરાછા, સરથાણા, નાના વરાછા અને મોટા વરાછાના દર્દીઓ માટે યોગ્ય તપાસ અને નિયમિત સારવાર ઉપલબ્ધ છે.",
-      "ડૉ. શિલ્પા બી. સુતરિયા (M.D. Medicine) દ્વારા લેબ રિપોર્ટ, ECG અને દર્દીની સ્થિતિ અનુસાર સચોટ દવા તથા ખોરાક-જીવનશૈલી અંગે માર્ગદર્શન આપવામાં આવે છે.",
+      "ડૉ. શિલ્પા બી. સુતરિયા (MD (Medicine)) દ્વારા લેબ રિપોર્ટ, ECG અને દર્દીની સ્થિતિ અનુસાર સચોટ દવા તથા ખોરાક-જીવનશૈલી અંગે માર્ગદર્શન આપવામાં આવે છે.",
     ],
     gujaratiHighlightsHeading: "મુખ્ય સારવાર સેવાઓ",
     gujaratiHighlights: [
@@ -432,7 +447,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
     subtitle:
       "Systematic Fever Evaluation, Diagnostic Testing, Warning-Sign Monitoring & 24×7 IPD Admission",
     introParagraphs: [
-      "Seasonal and persistent fevers require careful clinical examination rather than guesswork or self-medication. At New Life Hospital in Sarthana Jakat Naka, Varachha, Surat, Dr. Shilpa B. Sutariya (M.D. Medicine) evaluates acute and prolonged fevers including viral fever, dengue, malaria, typhoid, and respiratory or urinary infections for residents of Varachha, Sarthana, Nana Varachha, Mota Varachha, and Surat.",
+      "Seasonal and persistent fevers require careful clinical examination rather than guesswork or self-medication. At New Life Hospital in Sarthana Jakat Naka, Varachha, Surat, Dr. Shilpa B. Sutariya (MD (Medicine)) evaluates acute and prolonged fevers including viral fever, dengue, malaria, typhoid, and respiratory or urinary infections for residents of Varachha, Sarthana, Nana Varachha, Mota Varachha, and Surat.",
       "With in-house pathology lab support and a 24-bed indoor facility open 24×7 for emergencies, patients receive timely diagnosis, fluid management, and hospital admission whenever warning signs appear.",
     ],
     highlightsHeading: "Fever & Infection Evaluation",
@@ -540,7 +555,7 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
       "24×7 Emergency Care, Supervised Indoor Admission (IPD), Cashless Insurance / TPA, ECG & Pathology Lab",
     introParagraphs: [
       "New Life Hospital is a 24-bed indoor medical hospital located at 4th Floor, Royal Arcade, Opposite Sarthana Nature Park, Sarthana Jakat Naka, Varachha, Surat. We serve families from Varachha, Sarthana, Nana Varachha, Mota Varachha, and across Surat with round-the-clock emergency care and supervised inpatient medical treatment.",
-      "Led by Dr. Shilpa B. Sutariya (M.D. Medicine), our hospital combines clean indoor wards, trained nursing staff, in-house ECG and laboratory diagnostics, and supportive cashless insurance/TPA desk assistance for smooth admissions.",
+      "Led by Dr. Shilpa B. Sutariya (MD (Medicine)), our hospital combines clean indoor wards, trained nursing staff, in-house ECG and laboratory diagnostics, and supportive cashless insurance/TPA desk assistance for smooth admissions.",
     ],
     highlightsHeading: "Hospital Facilities & Services",
     highlights: [
@@ -636,10 +651,9 @@ const PAGE_DATA: Record<LocalSeoSlug, LocalSeoPageContent> = {
   },
 };
 
-export const LocalSeoPage = ({ slug }: { slug: LocalSeoSlug }) => {
+export const getLocalSeoConfig = (slug: LocalSeoSlug) => {
   const page = PAGE_DATA[slug];
   const canonicalUrl = `${CANONICAL_ORIGIN}${page.path}`;
-  const relatedPages = LOCAL_SEO_LINKS.filter((item) => item.slug !== slug);
   const allFaqs = [...page.faqsEn, ...page.faqsGu];
 
   const graph: Record<string, unknown>[] = [
@@ -663,14 +677,9 @@ export const LocalSeoPage = ({ slug }: { slug: LocalSeoSlug }) => {
       "@id": `${CANONICAL_ORIGIN}/#physician`,
       name: "Dr. Shilpa B. Sutariya",
       honorificPrefix: "Dr.",
-      jobTitle: "Consultant Physician (M.D. Medicine) & Diabetologist",
-      description:
-        "M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Fellow Lionel Opie & Diabetes – India",
-      hasCredential: [
-        "M.D. (Medicine)",
-        "PG Diploma in Advanced Diabetes Care",
-        "Fellow Lionel Opie & Diabetes – India",
-      ],
+      jobTitle: "Consultant Physician (MD (Medicine)) & Diabetologist",
+      description: DOCTOR_QUALIFICATIONS_TEXT,
+      hasCredential: [...DOCTOR_QUALIFICATIONS],
       medicalSpecialty: ["Diabetes", "Internal Medicine"],
       telephone: "+91 81400 38191",
       image: `${CANONICAL_ORIGIN}/doctor.jpg`,
@@ -683,7 +692,7 @@ export const LocalSeoPage = ({ slug }: { slug: LocalSeoSlug }) => {
     });
   }
 
-  useSeo({
+  return {
     title: page.title,
     description: page.metaDescription,
     path: page.path,
@@ -691,7 +700,14 @@ export const LocalSeoPage = ({ slug }: { slug: LocalSeoSlug }) => {
       "@context": "https://schema.org",
       "@graph": graph,
     },
-  });
+  };
+};
+
+export const LocalSeoPage = ({ slug }: { slug: LocalSeoSlug }) => {
+  const page = PAGE_DATA[slug];
+  const relatedPages = LOCAL_SEO_LINKS.filter((item) => item.slug !== slug);
+
+  useSeo(getLocalSeoConfig(slug));
 
   return (
     <div className="pt-20 md:pt-24 pb-16 md:pb-24 bg-gray-50/40">

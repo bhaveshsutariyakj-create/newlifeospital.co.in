@@ -139,7 +139,7 @@ export const ROUTE_SEO: Record<string, SeoConfig> = {
     path: "/about",
     title: "About Dr. Shilpa B. Sutariya | MD Physician in Varachha, Surat",
     description:
-      "Learn about Dr. Shilpa B. Sutariya, M.D. (Medicine), PG Diploma in Advanced Diabetes Care, Consultant Physician at New Life Hospital, Sarthana Jakat Naka, Varachha, Surat.",
+      "Learn about Dr. Shilpa B. Sutariya — MD (Medicine), PG Diploma in Advanced Diabetes Care (UK), SCOPE Certified Obesity Specialist, FDI – Fellowship of Diabetes India, Fellow – Lionel Opie at New Life Hospital, Sarthana Jakat Naka, Varachha, Surat.",
   },
   "/treatment-philosophy": {
     path: "/treatment-philosophy",
